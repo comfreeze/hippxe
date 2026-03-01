@@ -56,8 +56,13 @@ function process_dir() {
         box_start "${ITEM}" "${ALIGN_LEFT}"
         if [ -f "${ITEM}/update.sh" ]; then
             box_line "Update starting"
-            "${ITEM}/update.sh"
-            box_line "Update complete"
+            local rc=0
+            "${ITEM}/update.sh" || rc=$?
+            if [ ${rc} -ne 0 ]; then
+                box_line "WARNING: Update failed for ${ITEM} (exit code ${rc})"
+            else
+                box_line "Update complete"
+            fi
         else
             box_line "Update script not found"
         fi
