@@ -39,6 +39,12 @@ export SPACE=' '
 export SPACER=''
 ## Content
 export _ROOT_DIR="${_SCRIPT_DIR}"
+## Locale/UTF-8 check
+if command -v locale > /dev/null 2>&1; then
+    if ! locale charmap 2>/dev/null | grep -qi 'utf-\?8'; then
+        echo "WARNING: Terminal does not appear to support UTF-8. Box-drawing characters may not render correctly."
+    fi
+fi
 ## Signal handling
 trap 'cd "${_ROOT_DIR}"; echo "${RESET}"; exit 130' INT TERM
 ## Style configuration
