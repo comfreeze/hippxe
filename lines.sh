@@ -88,7 +88,7 @@ function box_start() {
 function box_end() {
     local SPACER_LENGTH;        SPACER_LENGTH=$(real_length "${SPACER}")
     local THEME_SPACER_LENGTH;  THEME_SPACER_LENGTH=$(real_length "${THEME_SPACER}");
-    local t;                    t=$(expr "${SPACER_LENGTH}" - "${THEME_SPACER_LENGTH}");
+    local t;                    t=$(( SPACER_LENGTH - THEME_SPACER_LENGTH ));
     SPACER="${SPACER:0:${t}}"
     box_boundary "$1" "${BOX_FINISH}" "${2-${ALIGN_RIGHT}}" "${3-${THEME_BOX_DEFAULT_WIDTH}}"
 }

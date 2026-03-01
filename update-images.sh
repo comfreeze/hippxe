@@ -72,7 +72,7 @@ export START_DIR=""
 ## Output Generation
 export OUTPUT_MENU_FILE=""
 ## General Excludes
-export EXCLUDES=("boot" "pxelinux.cfg" "gparted" "memtest86" "systemrescuecd")
+export EXCLUDES=("boot" "pxelinux.cfg" "gparted" "memtest86" "systemrescuecd" "tests")
 export NULL=""
 export SPACE=' '
 export SPACER=''

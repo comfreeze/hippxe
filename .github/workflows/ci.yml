@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: gem-cluster
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install shellcheck if not present
+        run: |
+          if ! command -v shellcheck > /dev/null 2>&1; then
+            if command -v apt-get > /dev/null 2>&1; then
+              sudo apt-get update && sudo apt-get install -y shellcheck
+            elif command -v dnf > /dev/null 2>&1; then
+              sudo dnf install -y ShellCheck
+            elif command -v pacman > /dev/null 2>&1; then
+              sudo pacman -S --noconfirm shellcheck
+            else
+              echo "ERROR: Cannot install shellcheck — no supported package manager" >&2
+              exit 1
+            fi
+          fi
+          shellcheck --version
+
+      - name: Run shellcheck on core libraries
+        run: |
+          shellcheck --severity=warning --shell=bash \
+            files.sh \
+            colors.sh \
+            lines.sh \
+            output.sh \
+            distro-common.sh \
+            update-images.sh
+
+      - name: Run shellcheck on distro scripts
+        run: |
+          shopt -s nullglob
+          scripts=()
+          for f in */update.sh; do
+            case "${f}" in
+              tests/*|lines-reference.sh) continue ;;
+              *) scripts+=("${f}") ;;
+            esac
+          done
+          if [ ${#scripts[@]} -gt 0 ]; then
+            shellcheck --severity=warning --shell=bash "${scripts[@]}"
+          fi
+
+  syntax:
+    name: Bash Syntax Check
+    runs-on: gem-cluster
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run bash -n on all .sh files
+        run: |
+          failed=0
+          while IFS= read -r -d '' file; do
+            if ! bash -n "${file}"; then
+              echo "FAIL: ${file}" >&2
+              failed=1
+            fi
+          done < <(find . -name '*.sh' -not -path './tests/libs/*' -print0)
+          exit ${failed}
+
+  test:
+    name: BATS Tests
+    runs-on: gem-cluster
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Verify Bash 4.0+
+        run: |
+          bash_version="${BASH_VERSINFO[0]}"
+          if [ "${bash_version}" -lt 4 ]; then
+            echo "ERROR: Bash 4.0+ required, found ${BASH_VERSION}" >&2
+            exit 1
+          fi
+          echo "Bash version: ${BASH_VERSION}"
+
+      - name: Fallback — clone BATS libs if submodules not initialized
+        run: |
+          if [ ! -f tests/libs/bats-core/bin/bats ]; then
+            echo "Submodules not initialized — cloning BATS libraries..."
+            git submodule update --init --recursive || {
+              rm -rf tests/libs
+              mkdir -p tests/libs
+              git clone https://github.com/bats-core/bats-core.git tests/libs/bats-core
+              git clone https://github.com/bats-core/bats-support.git tests/libs/bats-support
+              git clone https://github.com/bats-core/bats-assert.git tests/libs/bats-assert
+            }
+          fi
+
+      - name: Run BATS tests
+        env:
+          TERM: dumb
+        run: tests/libs/bats-core/bin/bats --tap tests/unit/ tests/integration/
