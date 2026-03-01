@@ -31,15 +31,15 @@ output_menu_header "${TITLE}" "${OUTPUT_MENU_FILE}";
 ## Ensure base directory exists
 check_directory "${START_DIR}" "${CORE_DIR}";
 ## Update selected versions
-for VERSION in ${TARGET_VERSIONS[@]}; do
+for VERSION in "${TARGET_VERSIONS[@]}"; do
     MAJOR_VERSION=$(getrev "${VERSION}" . 1);
 #    box_line "Reading revision ${VERSION} - ${MAJOR_VERSION}"
     ## Update each selected architecture
-    for ARCH in ${TARGET_ARCHES[@]}; do
+    for ARCH in "${TARGET_ARCHES[@]}"; do
         # Create directory if necessary
         check_directory "$(pwd)" "${VERSION}";
 #        ## Update each target option
-        for OPTION in ${TARGET_OPTIONS[@]}; do
+        for OPTION in "${TARGET_OPTIONS[@]}"; do
             URL="${PROTOCOL}://${BASE_HOST}${ROOT_PATH}";
             ## Compile the target filename
             FILETARGET="Sabayon_Linux_${OPTION}_${ARCH}_${VERSION}.iso";
@@ -56,4 +56,4 @@ for VERSION in ${TARGET_VERSIONS[@]}; do
     done
 done
 ## Return to start directory
-cd ${START_DIR}
+cd "${START_DIR}"

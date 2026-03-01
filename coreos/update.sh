@@ -37,13 +37,13 @@ output_menu_header "${TITLE}" "${OUTPUT_MENU_FILE}";
 ## Ensure base directory exists
 check_directory "${START_DIR}" "${CORE_DIR}";
 ## Update selected versions
-for VERSION in ${TARGET_VERSIONS[@]}; do
-    for ARCH in ${TARGET_ARCHES[@]}; do
-        for OPTION in ${TARGET_OPTIONS[@]}; do
+for VERSION in "${TARGET_VERSIONS[@]}"; do
+    for ARCH in "${TARGET_ARCHES[@]}"; do
+        for OPTION in "${TARGET_OPTIONS[@]}"; do
             # Create directory if necessary
             check_directory "$(pwd)" "${OPTION}";
             URL="${PROTOCOL}://${OPTION}.${BASE_HOST}/${ARCH}-usr/${VERSION}"
-            for FILE in ${FILES[@]}; do
+            for FILE in "${FILES[@]}"; do
                 box_line "Fetching ${FILE}"
                 getfile "${URL}/${FILE}"
                 getfile "${URL}/${FILE}.sig"

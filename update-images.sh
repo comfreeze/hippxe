@@ -16,7 +16,7 @@ export KNOWN_VERSIONS=()
 export TARGET_VERSIONS=()
 export VERSION_SEPARATOR="."
 ## Target Selection
-export TARGET=$1
+export TARGET="${1:-}"
 ## Extended Options
 export EXTENDED_OPTIONS=()
 export TARGET_OPTIONS=()
@@ -44,7 +44,7 @@ export THEME_3RD=$(echo -e "${FG_BLU}")
 export THEME_4TH=$(echo -e "${FG_CYN}")
 export THEME_WRN=$(echo -e "${FG_YLW}")
 export THEME_ERR=$(echo -e "${FG_RED}")
-export THEME_SPACER=$(printf "%b" ${UR_DR})
+export THEME_SPACER=$(printf "%b" "${UR_DR}")
 export THEME_BOX_DEFAULT_WIDTH=85
 #
 # Recursively update directory if it contains
@@ -53,7 +53,7 @@ export THEME_BOX_DEFAULT_WIDTH=85
 function process_dir() {
     local ITEM;     ITEM="$1";
     if [ -d "${ITEM}" ]; then
-        box_start ${ITEM} ${ALIGN_LEFT}
+        box_start "${ITEM}" "${ALIGN_LEFT}"
         if [ -f "${ITEM}/update.sh" ]; then
             box_line "Update starting"
             "${ITEM}/update.sh"
@@ -61,12 +61,12 @@ function process_dir() {
         else
             box_line "Update script not found"
         fi
-        box_end ${ITEM}
+        box_end "${ITEM}"
     fi
 }
 ## Start output
 box_start "${_ROOT_DIR}"
-if [ -z ${TARGET} ]; then
+if [ -z "${TARGET:-}" ]; then
     output_menu_header "Images" "${_ROOT_DIR}/images.menu"
     for ITEM in *; do
         if [[ ! ${EXCLUDES[*]} =~ "${ITEM}" ]]; then
@@ -81,7 +81,6 @@ else
         process_dir "${ITEM}"
     done
 fi
-cd ${_ROOT_DIR}
-box_end ${_ROOT_DIR}
-echo $RESET
-echo $(printf "$FG_YLW")
+cd "${_ROOT_DIR}"
+box_end "${_ROOT_DIR}"
+echo "${RESET}"
