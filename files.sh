@@ -15,6 +15,10 @@ if sed --version 2>/dev/null | grep -q 'GNU'; then
 else
     _SED_INPLACE=(sed -i '')
 fi
+## Download counters
+export _TOTAL_DOWNLOADS=0
+export _SUCCESSFUL_DOWNLOADS=0
+export _FAILED_DOWNLOADS=0
 ## General Tools
 function getrev() {
     local RESULT;
@@ -29,6 +33,7 @@ function getdirname() {
 ## Download remote file
 function getfile() {
     local TARGET;   TARGET="$1"
+    _TOTAL_DOWNLOADS=$((_TOTAL_DOWNLOADS + 1))
     local rc=0
     if [ "${_DOWNLOADER}" = "wget" ]; then
         wget -q -N --timeout=30 --tries=3 "${TARGET}" || rc=$?
@@ -36,7 +41,10 @@ function getfile() {
         curl -sSf -O --connect-timeout 30 --retry 3 "${TARGET}" || rc=$?
     fi
     if [ ${rc} -ne 0 ]; then
+        _FAILED_DOWNLOADS=$((_FAILED_DOWNLOADS + 1))
         box_line "WARNING: Download failed (exit code ${rc}): ${TARGET##*/}"
+    else
+        _SUCCESSFUL_DOWNLOADS=$((_SUCCESSFUL_DOWNLOADS + 1))
     fi
     return ${rc}
 }
