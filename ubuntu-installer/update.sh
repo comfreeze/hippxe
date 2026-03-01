@@ -62,13 +62,13 @@ for VERSION in ${TARGET_VERSIONS[@]}; do
             ## Download the target file
             box_line "Fetching ${TITLE} - ${VERSION} Netboot Installer"
             getremotedir "${URL}/" "${DL_EXCLUDES[*]}";
-            if [ -f "${FILETARGET}" ]; then
+            if [ -f "${VMLINUZ}" ] && [ -f "${PXEIMAGE}" ]; then
                 KERNEL="${CORE_DIR}/${VERSION}/${VMLINUZ}"
                 INITRD="${CORE_DIR}/${VERSION}/${PXEIMAGE}"
                 ## Generate menu entry
-                output_menu_entry_linux "${TITLE} ${VERSION}" "${KERNEL}" "${INITRD}" "${APPEND}" "${OUTPUT_MENU_FILE}";
+                output_menu_entry_linux "${TITLE} ${VERSION}" "${KERNEL}" "${INITRD}" "" "${OUTPUT_MENU_FILE}";
                 output_text_help "Boot ${TITLE} ${VERSION}" "${OUTPUT_MENU_FILE}";
-                find_replace "ubuntu-installer/${ARCH}" "${NEW_BASE}"
+                find_replace "ubuntu-installer/${ARCH}" "${CORE_DIR}/${VERSION}"
                 find_replace "timeout 0" ""
             fi
 #        done
