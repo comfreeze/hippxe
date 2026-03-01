@@ -23,10 +23,8 @@ function getrev() {
 }
 ## Grab the last string after /
 function getdirname() {
-    local TARGET;   TARGET=$1;
-    local RESULT;
-    RESULT=$(echo "${TARGET}" | cut -d \/ -f $(expr 1 + $(grep -o "/" <<< "${TARGET}" | wc -l)))
-    echo ${RESULT}
+    local TARGET;   TARGET="$1";
+    echo "${TARGET##*/}"
 }
 ## Download remote file
 function getfile() {
