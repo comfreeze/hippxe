@@ -32,7 +32,7 @@ export START_DIR=""
 export OUTPUT_MENU_FILE=""
 ## General Excludes
 export EXCLUDES=("boot" "pxelinux.cfg" "gparted" "memtest86" "systemrescuecd")
-export NULL=$(printf "%b" "\u0f")
+export NULL=""
 export SPACE=' '
 export SPACER=''
 ## Content
