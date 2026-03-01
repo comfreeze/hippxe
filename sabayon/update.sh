@@ -41,7 +41,7 @@ for VERSION in ${TARGET_VERSIONS[@]}; do
         for OPTION in ${TARGET_OPTIONS[@]}; do
             URL="${PROTOCOL}://${BASE_HOST}${ROOT_PATH}";
             ## Compile the target filename
-            FILETARGET="Sabayon_Linux_${OPTION}_${ARCH}_${FILE}.iso";
+            FILETARGET="Sabayon_Linux_${OPTION}_${ARCH}_${VERSION}.iso";
             ## Download the target file
             box_line "Fetching ${FILETARGET}"
             getfile "${URL}/${FILETARGET}";
