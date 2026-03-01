@@ -25,7 +25,7 @@ function getremotedir() {
     for EXCLUDE in ${EXCLUDES[@]}; do
         ex="$ex -R ${EXCLUDE}";
     done
-    wget -q -N -mk -w 3 -r -np -nH --cut-dirs=10 ${ex} "${URL}"
+    wget -q -N -mk -w 3 -r -np -nH --cut-dirs=10 ${ex} "${TARGET}"
 }
 ## Output Tools
 ## Create or change to directory
