@@ -46,18 +46,19 @@ for VERSION in ${TARGET_VERSIONS[@]}; do
             box_line "Fetching ${FILETARGET}"
             getfile "${URL}/${FILETARGET}";
             if [ -f "${FILETARGET}" ]; then
+                DISPLAY_OPTION="${OPTION}"
                 case ${OPTION} in
-                    "cld")  OPTION="Desktop KDE";       ;;
-                    "cldm") OPTION="Desktop MATE";      ;;
-                    "cldx") OPTION="Desktop XFCE";      ;;
-                    "cds")  OPTION="Directory Server";  ;;
-                    "cmc")  OPTION="Media Center";      ;;
-                    "cls")  OPTION="Scratch";           ;;
-                    "css")  OPTION="Scratch Server";    ;;
+                    "cld")  DISPLAY_OPTION="Desktop KDE";       ;;
+                    "cldm") DISPLAY_OPTION="Desktop MATE";      ;;
+                    "cldx") DISPLAY_OPTION="Desktop XFCE";      ;;
+                    "cds")  DISPLAY_OPTION="Directory Server";  ;;
+                    "cmc")  DISPLAY_OPTION="Media Center";      ;;
+                    "cls")  DISPLAY_OPTION="Scratch";           ;;
+                    "css")  DISPLAY_OPTION="Scratch Server";    ;;
                 esac
                 ## Generate menu entry
-                output_menu_entry_iso "${CORE_DIR}" "${VERSION}" "${ARCH}" "${OPTION}" "${FILETARGET}" "${TITLE}" "${OUTPUT_MENU_FILE}";
-                output_text_help "Boot ${TITLE} ${VERSION} ${OPTION} ISO" "${OUTPUT_MENU_FILE}";
+                output_menu_entry_iso "${CORE_DIR}" "${VERSION}" "${ARCH}" "${DISPLAY_OPTION}" "${FILETARGET}" "${TITLE}" "${OUTPUT_MENU_FILE}";
+                output_text_help "Boot ${TITLE} ${VERSION} ${DISPLAY_OPTION} ISO" "${OUTPUT_MENU_FILE}";
             fi
         done
         cd ..
