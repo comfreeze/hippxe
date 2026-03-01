@@ -37,16 +37,19 @@ function getremotedir() {
 function check_directory() {
     local ROOT;   ROOT="$1"
     local TARGET; TARGET="$2"
-    local DIR;    DIR=$(getdirname ${ROOT})
-#    box_line "Parsing ${DIR}"
+    local DIR;    DIR=$(getdirname "${ROOT}")
     if [ ! "${TARGET}" == "${DIR}" ]; then
         if [ ! -d "${TARGET}" ]; then
-#            box_line "Creating ${TARGET}"
-            mkdir -p "${TARGET}"
+            if ! mkdir -p "${TARGET}"; then
+                box_line "ERROR: Failed to create directory ${TARGET}"
+                return 1
+            fi
             chmod a+r "${TARGET}"
         fi
-#        box_line "Entering ${TARGET}"
-        cd "${TARGET}"
+        if ! cd "${TARGET}"; then
+            box_line "ERROR: Failed to enter directory ${TARGET}"
+            return 1
+        fi
     fi
 }
 ## Manipulation Helpers
