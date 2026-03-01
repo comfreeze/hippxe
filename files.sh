@@ -2,8 +2,8 @@
 ## General Tools
 function getrev() {
     local RESULT;
-    RESULT=$(echo ${1} | cut -d${2} -f${3-1})
-    echo ${RESULT}
+    RESULT=$(echo "${1}" | cut -d"${2}" -f"${3-1}")
+    echo "${RESULT}"
 }
 ## Grab the last string after /
 function getdirname() {
@@ -26,9 +26,9 @@ function getfile() {
 function getremotedir() {
     local TARGET;   TARGET="$1"
     local EXCLUDES; EXCLUDES="$2"
-    local ex;
-    for EXCLUDE in ${EXCLUDES[@]}; do
-        ex="$ex -R ${EXCLUDE}";
+    local ex=""
+    for EXCLUDE in ${EXCLUDES}; do
+        ex="${ex} -R ${EXCLUDE}";
     done
     wget -q -N -mk -w 3 -r -np -nH --cut-dirs=10 ${ex} "${TARGET}"
 }
@@ -54,8 +54,8 @@ function check_directory() {
 }
 ## Manipulation Helpers
 function find_replace() {
-    local TARGET;       TARGET=$1;
-    local REPLACEMENT;  REPLACEMENT=$2;
+    local TARGET;       TARGET="$1";
+    local REPLACEMENT;  REPLACEMENT="$2";
     find . -type f -exec sed -i -e "s/${TARGET//\//\\\/}/${REPLACEMENT//\//\\\/}/g" {} \;
 }
 ## Expose custom functions
