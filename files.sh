@@ -9,6 +9,12 @@ else
     exit 1
 fi
 export _DOWNLOADER
+## Detect sed variant for portable -i flag
+if sed --version 2>/dev/null | grep -q 'GNU'; then
+    _SED_INPLACE=(sed -i)
+else
+    _SED_INPLACE=(sed -i '')
+fi
 ## General Tools
 function getrev() {
     local RESULT;
@@ -74,7 +80,7 @@ function check_directory() {
 function find_replace() {
     local TARGET;       TARGET="$1";
     local REPLACEMENT;  REPLACEMENT="$2";
-    find . -type f -exec sed -i -e "s/${TARGET//\//\\\/}/${REPLACEMENT//\//\\\/}/g" {} \;
+    find . -type f -exec "${_SED_INPLACE[@]}" -e "s/${TARGET//\//\\\/}/${REPLACEMENT//\//\\\/}/g" {} \;
 }
 ## Expose custom functions
 export -f getrev;
