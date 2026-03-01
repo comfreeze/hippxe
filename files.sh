@@ -34,6 +34,11 @@ function getdirname() {
 function getfile() {
     local TARGET;   TARGET="$1"
     _TOTAL_DOWNLOADS=$((_TOTAL_DOWNLOADS + 1))
+    if [ "${DRY_RUN:-0}" = "1" ]; then
+        box_line "[DRY RUN] Would download: ${TARGET##*/}"
+        _SUCCESSFUL_DOWNLOADS=$((_SUCCESSFUL_DOWNLOADS + 1))
+        return 0
+    fi
     local rc=0
     if [ "${_DOWNLOADER}" = "wget" ]; then
         wget -q -N --timeout=30 --tries=3 "${TARGET}" || rc=$?
@@ -52,6 +57,10 @@ function getfile() {
 function getremotedir() {
     local TARGET;   TARGET="$1"
     local EXCLUDES; EXCLUDES="$2"
+    if [ "${DRY_RUN:-0}" = "1" ]; then
+        box_line "[DRY RUN] Would mirror: ${TARGET}"
+        return 0
+    fi
     if [ "${_DOWNLOADER}" != "wget" ]; then
         box_line "ERROR: Recursive mirror requires wget (curl cannot substitute)"
         return 1
@@ -70,6 +79,10 @@ function check_directory() {
     local DIR;    DIR=$(getdirname "${ROOT}")
     if [ ! "${TARGET}" == "${DIR}" ]; then
         if [ ! -d "${TARGET}" ]; then
+            if [ "${DRY_RUN:-0}" = "1" ]; then
+                box_line "[DRY RUN] Would create directory: ${TARGET}"
+                return 0
+            fi
             if ! mkdir -p "${TARGET}"; then
                 box_line "ERROR: Failed to create directory ${TARGET}"
                 return 1
