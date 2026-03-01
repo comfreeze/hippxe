@@ -28,6 +28,7 @@ VMLINUZ="linux"
 PXEIMAGE="initrd.gz"
 ## Save current directory
 START_DIR=$(pwd);
+trap 'cd "${START_DIR}"; exit 130' INT TERM
 ## Output Generation
 OUTPUT_MENU_FILE="${START_DIR}/${CORE_DIR}/default.menu";
 ## Specific download exclusions

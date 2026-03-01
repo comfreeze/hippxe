@@ -37,6 +37,8 @@ export SPACE=' '
 export SPACER=''
 ## Content
 export _ROOT_DIR=$(pwd)
+## Signal handling
+trap 'cd "${_ROOT_DIR}"; echo "${RESET}"; exit 130' INT TERM
 ## Style configuration
 export THEME_1ST=$(echo -e "${FG_GRN}")
 export THEME_2ND=$(echo -e "${FG_WHT}")

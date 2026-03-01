@@ -24,6 +24,7 @@ TARGET_OPTIONS=(GNOME KDE LXQt MATE Minimal Server SpinBase Xfce)
 CORE_DIR="${SUBTITLE}";
 ## Save current directory
 START_DIR=$(pwd);
+trap 'cd "${START_DIR}"; exit 130' INT TERM
 ## Output Generation
 OUTPUT_MENU_FILE="${START_DIR}/${CORE_DIR}/default.menu";
 ## Generate Menu Header
