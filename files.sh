@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+## Detect available download tool
+if command -v wget > /dev/null 2>&1; then
+    _DOWNLOADER="wget"
+elif command -v curl > /dev/null 2>&1; then
+    _DOWNLOADER="curl"
+else
+    echo "ERROR: Neither wget nor curl found. Please install one of them." >&2
+    exit 1
+fi
+export _DOWNLOADER
 ## General Tools
 function getrev() {
     local RESULT;
@@ -16,7 +26,11 @@ function getdirname() {
 function getfile() {
     local TARGET;   TARGET="$1"
     local rc=0
-    wget -q -N --timeout=30 --tries=3 "${TARGET}" || rc=$?
+    if [ "${_DOWNLOADER}" = "wget" ]; then
+        wget -q -N --timeout=30 --tries=3 "${TARGET}" || rc=$?
+    else
+        curl -sSf -O --connect-timeout 30 --retry 3 "${TARGET}" || rc=$?
+    fi
     if [ ${rc} -ne 0 ]; then
         box_line "WARNING: Download failed (exit code ${rc}): ${TARGET##*/}"
     fi
@@ -26,6 +40,10 @@ function getfile() {
 function getremotedir() {
     local TARGET;   TARGET="$1"
     local EXCLUDES; EXCLUDES="$2"
+    if [ "${_DOWNLOADER}" != "wget" ]; then
+        box_line "ERROR: Recursive mirror requires wget (curl cannot substitute)"
+        return 1
+    fi
     local ex=""
     for EXCLUDE in ${EXCLUDES}; do
         ex="${ex} -R ${EXCLUDE}";
