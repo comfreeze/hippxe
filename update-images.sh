@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
+## Resolve script directory for portable source paths
+_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ## Import tools
-source "files.sh"
-source "lines.sh"
-source "colors.sh"
-source "output.sh"
+source "${_SCRIPT_DIR}/files.sh"
+source "${_SCRIPT_DIR}/lines.sh"
+source "${_SCRIPT_DIR}/colors.sh"
+source "${_SCRIPT_DIR}/output.sh"
 ## Parent script for managing PXE pool of images
 export TITLE="Untitled"
 export SUBTITLE="Undefined"
@@ -36,7 +38,7 @@ export NULL=""
 export SPACE=' '
 export SPACER=''
 ## Content
-export _ROOT_DIR=$(pwd)
+export _ROOT_DIR="${_SCRIPT_DIR}"
 ## Signal handling
 trap 'cd "${_ROOT_DIR}"; echo "${RESET}"; exit 130' INT TERM
 ## Style configuration
