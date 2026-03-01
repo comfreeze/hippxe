@@ -15,7 +15,12 @@ function getdirname() {
 ## Download remote file
 function getfile() {
     local TARGET;   TARGET="$1"
-    wget -q -N "${TARGET}"
+    local rc=0
+    wget -q -N --timeout=30 --tries=3 "${TARGET}" || rc=$?
+    if [ ${rc} -ne 0 ]; then
+        box_line "WARNING: Download failed (exit code ${rc}): ${TARGET##*/}"
+    fi
+    return ${rc}
 }
 ## Mirror a remote directory
 function getremotedir() {
