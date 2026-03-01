@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -u
 #
 # Script to refresh CoreOS images - all channels
