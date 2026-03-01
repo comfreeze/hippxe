@@ -7,6 +7,7 @@ source "${_SCRIPT_DIR}/files.sh"
 source "${_SCRIPT_DIR}/lines.sh"
 source "${_SCRIPT_DIR}/colors.sh"
 source "${_SCRIPT_DIR}/output.sh"
+source "${_SCRIPT_DIR}/distro-common.sh"
 ## Parent script for managing PXE pool of images
 export TITLE="Untitled"
 export SUBTITLE="Undefined"
