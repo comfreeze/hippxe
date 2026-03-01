@@ -42,7 +42,7 @@ for VERSION in ${TARGET_VERSIONS[@]}; do
         for OPTION in ${TARGET_OPTIONS[@]}; do
             URL="${PROTOCOL}://${BASE_HOST}${ROOT_PATH}/current";
             ## Compile the target filename
-            FILETARGET="dsl-${VERSION}${FILE}.iso";
+            FILETARGET="dsl-${VERSION}${OPTION}.iso";
             ## Download the target file
             box_line "Fetching ${FILETARGET}"
             getfile "${URL}/${FILETARGET}";
