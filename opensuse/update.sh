@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh OpenSUSE images
 # - This script downloads specified OpenSUSE images

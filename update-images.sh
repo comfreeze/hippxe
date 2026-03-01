@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 ## Import tools
 source "files.sh"
 source "lines.sh"

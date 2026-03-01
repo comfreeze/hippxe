@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Mint Linux images
 # - This script downloads specified Mint ISO images.

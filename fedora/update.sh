@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Fedora images
 # - This script downloads specified Fedora ISO images.

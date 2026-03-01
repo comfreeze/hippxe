@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Damn Small Linux images
 # - This script downloads specified Damn Small Linux ISO Images.

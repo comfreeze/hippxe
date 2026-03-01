@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Arch images - all channels
 # - This script downloads specified Arch ISO images.

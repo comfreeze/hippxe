@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh CoreOS images - all channels
 # - This script downloads stable, beta and alpha channels of the CoreOS PXE iamges.

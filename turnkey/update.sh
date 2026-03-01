@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Turnkey images
 # - This script downloads specified Turnkey ISO images.

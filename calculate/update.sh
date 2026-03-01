@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Calculate images
 # - This script downloads specified Calculate ISO images.

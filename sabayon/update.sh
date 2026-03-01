@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Sabayon images
 # - This script downloads specified Sabayon ISO images.

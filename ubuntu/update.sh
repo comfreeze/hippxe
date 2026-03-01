@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh Ubuntu images
 # - This script downloads specified Ubuntu ISO images

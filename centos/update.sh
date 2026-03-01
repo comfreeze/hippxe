@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 #
 # Script to refresh CentOS images
 # - This script downloads specified CentOS ISO images.
