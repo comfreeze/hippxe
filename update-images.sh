@@ -8,6 +8,46 @@ source "${_SCRIPT_DIR}/lines.sh"
 source "${_SCRIPT_DIR}/colors.sh"
 source "${_SCRIPT_DIR}/output.sh"
 source "${_SCRIPT_DIR}/distro-common.sh"
+## Usage / Help
+function show_help() {
+    echo "Usage: $(basename "$0") [OPTIONS] [DISTRO ...]"
+    echo ""
+    echo "PXE server image updater — downloads bootable Linux ISOs and generates"
+    echo "PXELinux VESAMENU boot menus."
+    echo ""
+    echo "Options:"
+    echo "  -h, --help      Show this help message and exit"
+    echo "  -n, --dry-run   Show what would be downloaded without downloading"
+    echo ""
+    echo "Examples:"
+    echo "  $(basename "$0")                  Update all distributions"
+    echo "  $(basename "$0") ubuntu           Update only Ubuntu"
+    echo "  $(basename "$0") fedora centos    Update Fedora and CentOS"
+    echo "  $(basename "$0") --dry-run arch   Preview Arch downloads"
+}
+## Parse arguments
+export DRY_RUN=0
+TARGETS=()
+for arg in "$@"; do
+    case "${arg}" in
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+        -n|--dry-run)
+            DRY_RUN=1
+            ;;
+        -*)
+            echo "Unknown option: ${arg}" >&2
+            show_help >&2
+            exit 1
+            ;;
+        *)
+            TARGETS+=("${arg}")
+            ;;
+    esac
+done
+export TARGET="${TARGETS[*]:-}"
 ## Parent script for managing PXE pool of images
 export TITLE="Untitled"
 export SUBTITLE="Undefined"
@@ -18,8 +58,6 @@ export TARGET_ARCHES=()
 export KNOWN_VERSIONS=()
 export TARGET_VERSIONS=()
 export VERSION_SEPARATOR="."
-## Target Selection
-export TARGET="${1:-}"
 ## Extended Options
 export EXTENDED_OPTIONS=()
 export TARGET_OPTIONS=()
@@ -40,6 +78,8 @@ export SPACE=' '
 export SPACER=''
 ## Content
 export _ROOT_DIR="${_SCRIPT_DIR}"
+## Capture start time
+_START_TIME=${SECONDS}
 ## Locale/UTF-8 check
 if command -v locale > /dev/null 2>&1; then
     if ! locale charmap 2>/dev/null | grep -qi 'utf-\?8'; then
@@ -80,6 +120,11 @@ function process_dir() {
         box_end "${ITEM}"
     fi
 }
+## Dry run banner
+if [ "${DRY_RUN}" = "1" ]; then
+    echo "${THEME_WRN}*** DRY RUN MODE — no files will be downloaded ***${RESET}"
+    echo ""
+fi
 ## Start output
 box_start "${_ROOT_DIR}"
 if [ -z "${TARGET:-}" ]; then
@@ -99,4 +144,22 @@ else
 fi
 cd "${_ROOT_DIR}"
 box_end "${_ROOT_DIR}"
+## Summary report
+_ELAPSED=$((SECONDS - _START_TIME))
+_ELAPSED_MIN=$((_ELAPSED / 60))
+_ELAPSED_SEC=$((_ELAPSED % 60))
+echo ""
+box_start "Summary" "${ALIGN_CENTER}"
+box_line "Downloads attempted: ${_TOTAL_DOWNLOADS}"
+box_line "Successful: ${_SUCCESSFUL_DOWNLOADS}"
+if [ "${_FAILED_DOWNLOADS}" -gt 0 ]; then
+    box_line "${THEME_ERR}Failed: ${_FAILED_DOWNLOADS}${RESET}"
+else
+    box_line "Failed: ${_FAILED_DOWNLOADS}"
+fi
+box_line "Elapsed time: ${_ELAPSED_MIN}m ${_ELAPSED_SEC}s"
+if [ "${DRY_RUN}" = "1" ]; then
+    box_line "${THEME_WRN}(Dry run — no files were downloaded)${RESET}"
+fi
+box_end "Summary"
 echo "${RESET}"
